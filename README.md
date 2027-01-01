@@ -31,7 +31,11 @@ If you previously installed the utility through the original setup, use its entr
 Clone the repository or choose **Code > Download ZIP** and extract it. Open PowerShell in the folder containing `CodexTaskbarFix.cs` and run the compiler from .NET Framework 4.x:
 
 ```powershell
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ /reference:System.Windows.Forms.dll /out:CodexTaskbarFix.exe CodexTaskbarFix.cs
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ /reference:System.Windows.Forms.dll /resource:LICENSE,LICENSE /out:CodexTaskbarFix.exe CodexTaskbarFix.cs
 ```
 
 The command creates `CodexTaskbarFix.exe` in the current folder.
+
+## License
+
+This project is available under the [MIT License](LICENSE).
