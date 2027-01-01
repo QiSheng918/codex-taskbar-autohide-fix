@@ -1,6 +1,14 @@
 # CodexTaskbarFix
 
-CodexTaskbarFix is an independent Windows utility for a specific issue with the Codex desktop app. When Codex is maximized, moving the pointer to the bottom of the screen can fail to reveal the auto-hidden taskbar.
+CodexTaskbarFix is an independent Windows utility that helps restore access to the auto-hidden taskbar when the Codex desktop app is maximized.
+
+## Background
+
+With taskbar auto-hide enabled, moving the pointer to the bottom of the screen normally reveals the taskbar. On affected systems, it can stay hidden while Codex is maximized, making it harder to switch apps with the mouse.
+
+Windows places the taskbar behind an active window marked as full-screen. Clearing that mark lets the Windows shell use its automatic full-screen detection again. [Microsoft documentation for `MarkFullscreenWindow`](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-itaskbarlist2-markfullscreenwindow)
+
+## How it works
 
 The utility watches for focus, restore, and window layout changes. When the foreground window belongs to Codex and is maximized, it calls `ITaskbarList2::MarkFullscreenWindow(hwnd, false)` to clear the window's full-screen flag. Windows continues to use your existing taskbar settings.
 
