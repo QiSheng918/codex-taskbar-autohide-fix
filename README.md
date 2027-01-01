@@ -6,21 +6,32 @@ CodexTaskbarFix is an independent Windows utility that helps restore access to t
 
 With taskbar auto-hide enabled, moving the pointer to the bottom of the screen normally reveals the taskbar. On affected systems, it can stay hidden while Codex is maximized, making it harder to switch apps with the mouse.
 
-Windows places the taskbar behind an active window marked as full-screen. Clearing that mark lets the Windows shell use its automatic full-screen detection again. [Microsoft documentation for `MarkFullscreenWindow`](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-itaskbarlist2-markfullscreenwindow)
+Windows places the taskbar behind an active window marked as full-screen. CodexTaskbarFix listens for window events and calls `ITaskbarList2::MarkFullscreenWindow(hwnd, false)` on a maximized Codex window in the foreground. This clears the explicit mark and lets Windows apply its automatic full-screen detection while keeping your taskbar settings. [Microsoft documentation for `MarkFullscreenWindow`](https://learn.microsoft.com/en-us/windows/win32/api/shobjidl_core/nf-shobjidl_core-itaskbarlist2-markfullscreenwindow)
 
-## How it works
+## Install and run
 
-The utility watches for focus, restore, and window layout changes. When the foreground window belongs to Codex and is maximized, it calls `ITaskbarList2::MarkFullscreenWindow(hwnd, false)` to clear the window's full-screen flag. Windows continues to use your existing taskbar settings.
+The utility targets the packaged Windows version of Codex with package family `OpenAI.Codex_2p2nqsd0c76g0`.
 
-## Using the installed utility
+1. Download `CodexTaskbarFix.exe` from [Releases](https://github.com/QiSheng918/codex-taskbar-autohide-fix/releases) or build it from source using the command below.
+2. Save it in a folder you want to keep and double-click it. It runs in the background without a tray icon. You can find it in Task Manager under **Details**.
+3. With taskbar auto-hide enabled, maximize Codex and move the pointer to the bottom of the screen to check that the taskbar appears.
 
-The installed utility starts when you sign in to Windows and runs in the background without a tray icon. It stays running after you close Codex. The executable and source are stored in `%LOCALAPPDATA%\CodexTaskbarFix`.
+### Start at sign-in (optional)
 
-- **Stop it temporarily.** Open Task Manager, go to **Details**, and end `CodexTaskbarFix.exe`.
-- **Start it again.** Press **Win+R**, enter `shell:startup`, and double-click the **CodexTaskbarFix** shortcut.
+Press **Win+R**, enter `shell:startup`, and add a shortcut to `CodexTaskbarFix.exe` in the folder that opens.
 
-## Uninstalling
+### Stop or remove
 
-Open **Settings > Apps > Installed apps**, search for `Codex 任务栏自动隐藏修复`, and select **Uninstall**. You can also search the Start menu for `卸载 Codex 任务栏自动隐藏修复`.
+To stop the utility, end `CodexTaskbarFix.exe` under **Details** in Task Manager. To remove the portable copy, also delete the shortcut from `shell:startup` if you created one, then delete the executable.
 
-When you confirm, the uninstaller stops the utility and removes its startup shortcut, Start menu entries, and installed files. Your Codex installation and chat history are preserved.
+If you previously installed the utility through the original setup, use its entry in **Settings > Apps > Installed apps** (`Codex 任务栏自动隐藏修复`).
+
+## Build from source
+
+Clone the repository or choose **Code > Download ZIP** and extract it. Open PowerShell in the folder containing `CodexTaskbarFix.cs` and run the compiler from .NET Framework 4.x:
+
+```powershell
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ /reference:System.Windows.Forms.dll /out:CodexTaskbarFix.exe CodexTaskbarFix.cs
+```
+
+The command creates `CodexTaskbarFix.exe` in the current folder.
